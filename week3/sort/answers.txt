@@ -1,0 +1,11 @@
+sort1 uses: bubble sort
+
+How do you know?: It finishes quickly on sorted input because a pass with no swaps ends the run. Shuffled and reversed inputs take much longer.
+
+sort2 uses: merge sort
+
+How do you know?: Its runtime grows much less rapidly as the inputs get larger, regardless of whether they start sorted, reversed, or shuffled.
+
+sort3 uses: selection sort
+
+How do you know?: It is slow on large inputs even when they start sorted, since it still scans the remaining portion to find each minimum.

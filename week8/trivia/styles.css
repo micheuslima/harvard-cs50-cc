@@ -1,0 +1,7 @@
+body { margin: 0; background: #f7f9fc; color: #1a2638; font: 1rem/1.5 system-ui, sans-serif; }
+header { background: #183354; color: white; text-align: center; padding: 1rem; }
+main { max-width: 45rem; margin: auto; padding: 1rem; }
+section { background: white; border: 1px solid #d4dee9; margin: 1rem 0; padding: 1rem; }
+button, input { font: inherit; padding: 0.4rem; }
+.correct { background: #b5e4c3; color: #163b24; }
+.incorrect { background: #f5b9b9; color: #481515; }

@@ -1,0 +1,3 @@
+The songs in the dataset suggest an upbeat, dance-oriented aura. I would use the average energy, valence, and danceability together, since a high-energy track can have a low valence and sound intense or melancholy. The aggregate can be reproduced using SELECT AVG(energy), AVG(valence), AVG(danceability) FROM songs.
+
+A single mean hides distinct listening patterns and gives a song played once the same weight as a song played repeatedly. I would compare distributions or clusters of the three features, weight songs by listening time or completed plays, and report more than one mood if the listening history has distinct groups.

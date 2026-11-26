@@ -13,3 +13,9 @@ week*/**/*
 !week*/**/*/
 *.o
 *.exe
+
+!week*/**/Makefile
+
+# Pastas locais que nao devem ser sincronizadas
+@@@ RESOLUÇÕES PARA COMPARAR/
+estudos/

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>C$50 Finance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header>
+    <a href="{{ url_for('index') }}">C$50 Finance</a>
+    <nav aria-label="Main">
+    {% if session.get("user_id") %}
+        {% for route in ("quote", "buy", "sell", "history", "logout") %}
+            <a href="{{ url_for(route) }}">{{ route | title }}</a>
+        {% endfor %}
+    {% else %}
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('login') }}">Log In</a>
+    {% endif %}
+    </nav>
+</header>
+<main>
+{% if offline_market %}<p>Offline quotes for AAPL, MSFT, and NFLX at fixed educational prices.</p>{% endif %}
+{% if page == "error" %}
+    <h1>Request could not be completed</h1>
+    <p role="alert">{{ message }}</p>
+{% elif page in ("register", "login") %}
+    <h1>{{ "Register" if page == "register" else "Log In" }}</h1>
+    <form method="post">
+        <label>Username <input name="username" required autocomplete="username"></label>
+        <label>Password <input name="password" type="password" required></label>
+        {% if page == "register" %}
+        <label>Confirm password <input name="confirmation" type="password" required></label>
+        {% endif %}
+        <button>{{ "Register" if page == "register" else "Log In" }}</button>
+    </form>
+{% elif page in ("quote", "buy", "sell") %}
+    <h1>{{ page | title }}</h1>
+    <form method="post">
+        {% if page == "sell" %}
+        <label>Symbol <select name="symbol" required>
+            <option value="">Select a stock</option>
+            {% for holding in holdings %}<option>{{ holding.symbol }}</option>{% endfor %}
+        </select></label>
+        {% else %}
+        <label>Symbol <input name="symbol" required></label>
+        {% endif %}
+        {% if page != "quote" %}
+        <label>Shares <input name="shares" type="number" min="1" step="1" required></label>
+        {% endif %}
+        <button>{{ page | title }}</button>
+    </form>
+    {% if price %}<p>{{ price.name }} ({{ price.symbol }}) costs {{ price.price | usd }} per share.</p>{% endif %}
+{% elif page == "index" %}
+    <h1>Portfolio</h1>
+    <div class="table-scroll"><table>
+    <thead><tr><th>Symbol</th><th>Name</th><th>Shares</th><th>Price</th><th>Total</th><th>Trade</th></tr></thead>
+    <tbody>
+    {% for holding in holdings %}
+        <tr><td>{{ holding.symbol }}</td><td>{{ holding.name }}</td><td>{{ holding.shares }}</td>
+            <td>{{ holding.price | usd }}</td><td>{{ holding.total | usd }}</td><td>
+            {% for route in ("buy", "sell") %}
+            <form method="post" action="{{ url_for(route) }}" class="quick-trade">
+                <input type="hidden" name="symbol" value="{{ holding.symbol }}">
+                <input type="hidden" name="shares" value="1">
+                <button>{{ route | title }} one</button>
+            </form>
+            {% endfor %}
+        </td></tr>
+    {% endfor %}
+    </tbody>
+    </table></div>
+    <p>Cash: {{ cash | usd }}</p><p><strong>Grand total: {{ total | usd }}</strong></p>
+{% elif page == "history" %}
+    <h1>History</h1>
+    <div class="table-scroll"><table>
+    <thead><tr><th>Action</th><th>Symbol</th><th>Shares</th><th>Price</th><th>Time (UTC)</th></tr></thead>
+    <tbody>
+    {% for entry in transactions %}
+        <tr><td>{{ "Buy" if entry.shares > 0 else "Sell" }}</td><td>{{ entry.symbol }}</td>
+            <td>{{ entry.shares | abs }}</td><td>{{ entry.price_cents | usd }}</td><td>{{ entry.created_at }}</td></tr>
+    {% endfor %}
+    </tbody>
+    </table></div>
+{% endif %}
+</main>
+</body>
+</html>

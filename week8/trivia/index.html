@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trivia!</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="trivia.js"></script>
+</head>
+<body>
+    <header><h1>Trivia!</h1></header>
+    <main>
+        <section>
+            <h2>Part 1 — Multiple Choice</h2>
+            <h3>Which planet is closest to the Sun?</h3>
+            <div id="choices">
+                <button type="button">Mars</button>
+                <button type="button" data-correct="true">Mercury</button>
+                <button type="button">Venus</button>
+            </div>
+            <p id="choice-feedback" role="status"></p>
+        </section>
+        <section>
+            <h2>Part 2 — Free Response</h2>
+            <h3><label for="answer">Which planet is famous for its bright rings?</label></h3>
+            <form id="free-response">
+                <input id="answer" type="text" required>
+                <button>Check Answer</button>
+            </form>
+            <p id="text-feedback" role="status"></p>
+        </section>
+    </main>
+</body>
+</html>

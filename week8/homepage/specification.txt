@@ -1,0 +1,4 @@
+HTML tags: header, nav, a, main, h1, p, section, h2, ul, li, button, output, footer.
+CSS properties: background-color, color, padding, margin, max-width, border-top, display.
+JavaScript cycles through suggested study topics when the button is pressed.
+Bootstrap provides the responsive container, flex navigation, spacing, and primary button.
