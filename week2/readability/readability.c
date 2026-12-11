@@ -50,8 +50,7 @@ int main(void)
 
     double letters_per_100 = 100.0 * letters / words;
     double sentences_per_100 = 100.0 * sentences / words;
-    int grade = (int) round(0.0588 * letters_per_100
-                           - 0.296 * sentences_per_100 - 15.8);
+    int grade = (int) round(0.0588 * letters_per_100 - 0.296 * sentences_per_100 - 15.8);
 
     if (grade < 1)
     {
